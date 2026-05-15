@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Baxtingni Top 💫</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+  import { getDatabase, ref, push, onValue, set, get, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js";
+
+  // 🔴 O'zingizning Firebase config ni shu yerga qo'ying!
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+    projectId: "YOUR_PROJECT",
+    storageBucket: "YOUR_PROJECT.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db  = getDatabase(app);
+  window._db = db;
+  window._ref = ref;
+  window._push = push;
+  window._set = set;
+  window._get = get;
+  window._onValue = onValue;
+  window._serverTs = serverTimestamp;
+  window._fbReady = true;
+  document.dispatchEvent(new Event('firebase-ready'));
+</script>
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════ */
+:root{
+  --pink:#e91e8c; --pink2:#ff5aab; --pink-soft:#fce8f4;
+  --blue:#2a6dd9; --blue-soft:#e6eefb;
+  --gold:#c8922a; --gold-soft:#fdf3e0;
+  --green:#2da870;
+  --ink:#1c1c2e; --ink2:#5c5c7a; --ink3:#9898b8;
+  --bg:#f8f6fc; --card:#fff;
+  --line:#eae6f5; --line2:#f4f0fb;
+  --r:14px; --r-sm:8px;
+  --sh:0 2px 16px rgba(80,30,120,.08);
+  --sh-lg:0 8px 40px rgba(80,30,120,.14);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+
+/* ═══════════════════════════════════════
+   SCREENS
+═══════════════════════════════════════ */
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateY(18px);transition:opacity .3s ease,transform .3s ease;overflow:hidden}
+.screen.active{opacity:1;pointer-events:all;transform:none}
+
+/* ═══════════════════════════════════════
+   SHARED: TOP BAR
+═══════════════════════════════════════ */
+.top-bar{padding:13px 16px 10px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-bottom:1px solid var(--line);flex-shrink:0;box-shadow:0 1px 6px rgba(80,30,120,.05)}
+.brand{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.3px}
+.brand em{color:var(--pink);font-style:normal}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:all .2s}
+.icon-btn:active{transform:scale(.9);background:var(--pink-soft)}
+
+/* ═══════════════════════════════════════
+   BOTTOM NAV
+═══════════════════════════════════════ */
+.bot-nav{flex-shrink:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 4px 8px;cursor:pointer;font-size:10px;font-weight:600;letter-spacing:.03em;color:var(--ink3);transition:color .2s;-webkit-user-select:none;user-select:none;position:relative}
+.ni .ico{font-size:22px;margin-bottom:2px}
+.ni.active{color:var(--pink)}
+.ni:active{opacity:.65}
+.nbadge{background:var(--pink);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;position:absolute;top:6px;right:calc(50% - 18px)}
+
+/* ═══════════════════════════════════════
+   SCROLL
+═══════════════════════════════════════ */
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.scroll::-webkit-scrollbar{display:none}
+
+/* ═══════════════════════════════════════
+   CARDS
+═══════════════════════════════════════ */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin:12px 12px 0}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.card-sub{font-size:10px;letter-spacing:.12em;color:var(--ink3);text-transform:uppercase;font-weight:600;margin-bottom:12px}
+
+/* ═══════════════════════════════════════
+   HERO BANNER
+═══════════════════════════════════════ */
+.hero{background:linear-gradient(155deg,#16112a 0%,#2a1545 55%,#16112a 100%);padding:26px 18px 20px;text-align:center;position:relative;overflow:hidden;flex-shrink:0}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 25% 60%,rgba(233,30,140,.16) 0%,transparent 55%),radial-gradient(ellipse at 75% 30%,rgba(200,146,42,.1) 0%,transparent 50%);pointer-events:none}
+.hero-sparkles{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 22%,rgba(255,255,255,.7) 0%,transparent 100%),radial-gradient(1px 1px at 68% 12%,rgba(255,255,255,.5) 0%,transparent 100%),radial-gradient(1px 1px at 44% 72%,rgba(255,255,255,.6) 0%,transparent 100%),radial-gradient(1px 1px at 88% 58%,rgba(255,255,255,.4) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 22% 85%,rgba(233,30,140,.7) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 82% 28%,rgba(200,146,42,.6) 0%,transparent 100%)}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:5px;position:relative}
+.hero-title em{color:var(--pink2);font-style:italic}
+.hero-sub{font-size:10px;letter-spacing:.13em;color:rgba(255,255,255,.45);text-transform:uppercase;position:relative}
+
+/* ═══════════════════════════════════════
+   LANG SWITCHER
+═══════════════════════════════════════ */
+.lang-row{display:flex;gap:6px;padding:10px 12px 0}
+.lbtn{flex:1;padding:8px;text-align:center;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;color:var(--ink3);background:var(--card);border:1.5px solid var(--line);border-radius:20px;font-family:inherit}
+.lbtn.active{background:var(--pink);color:#fff;border-color:var(--pink)}
+
+/* ═══════════════════════════════════════
+   DATE SELECTS
+═══════════════════════════════════════ */
+.picker-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.p-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;border:1.5px solid}
+.p-icon.f{border-color:var(--pink);background:var(--pink-soft);color:var(--pink)}
+.p-icon.m{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.sels{display:flex;gap:6px;flex:1}
+select{flex:1;min-width:0;appearance:none;-webkit-appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239898b8'/%3E%3C/svg%3E") right 7px center no-repeat;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:9px 22px 9px 9px;font-size:13px;color:var(--ink);font-family:inherit;font-weight:500;cursor:pointer;outline:none;transition:border .2s}
+select:focus{border-color:var(--pink)}
+select option{background:#fff}
+.sd{max-width:58px}.sm{max-width:108px}.sy{max-width:74px}
+
+.calc-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;border:none;border-radius:50px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:all .25s;letter-spacing:.02em;box-shadow:0 6px 22px rgba(233,30,140,.32);margin-top:4px}
+.calc-btn:active{transform:scale(.97);box-shadow:0 3px 10px rgba(233,30,140,.2)}
+
+/* ═══════════════════════════════════════
+   RESULT BLOCKS
+═══════════════════════════════════════ */
+#res-wrap{display:none}
+
+/* Big score */
+.big-score{text-align:center;padding:16px 0 10px}
+.big-num{font-family:'Cormorant Garamond',serif;font-size:60px;font-weight:700;line-height:1;background:linear-gradient(135deg,var(--pink),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.big-lbl{font-size:10px;letter-spacing:.13em;color:var(--ink3);font-weight:600;text-transform:uppercase;margin-top:4px}
+.big-desc{font-size:13px;color:var(--ink2);margin-top:8px;line-height:1.5}
+
+/* Chakra bars */
+.ch-row{margin-bottom:12px}
+.ch-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px;gap:8px}
+.ch-name{font-weight:600;font-size:13px}
+.ch-sans{font-size:10px;color:var(--ink3);margin-top:1px}
+.ch-pct{font-size:17px;font-weight:700;flex-shrink:0}
+.tag-low{font-size:9px;font-weight:700;padding:1px 6px;border-radius:8px;background:#feecec;color:#d04040;margin-left:4px;vertical-align:middle}
+.bar-bg{height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width 1.1s cubic-bezier(.4,0,.2,1)}
+
+/* High rel box */
+.hr-box{background:linear-gradient(135deg,var(--pink-soft),var(--gold-soft));border-radius:10px;padding:12px 14px;margin-top:12px}
+.hr-title{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--pink);text-align:center;text-transform:uppercase;margin-bottom:8px}
+.hr-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hr-side{font-size:11px;color:var(--ink2);line-height:1.4}
+.hr-side strong{display:block;font-weight:700;color:var(--ink)}
+.hr-vals{display:flex;align-items:center;gap:6px}
+.hr-f{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--pink)}
+.hr-m{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--blue)}
+.hr-sep{font-size:14px;color:var(--line)}
+
+/* Zodiac */
+.zod-pair{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.z-card{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center}
+.z-emo{font-size:36px;line-height:1;margin-bottom:5px}
+.z-name{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700}
+.z-el{font-size:10px;color:var(--ink3);margin-top:2px}
+.z-result{border-radius:10px;padding:12px;text-align:center}
+.z-pct{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700}
+.z-txt{font-size:12px;margin-top:3px;font-weight:600}
+.z-type{background:var(--bg);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:11px;color:var(--ink2);line-height:1.55;border-left:2.5px solid var(--pink)}
+
+/* Numerology phases */
+.ph-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line2)}
+.ph-row:last-child{border-bottom:none}
+.ph-nums{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.pn{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--pink)}
+.pn.b{color:var(--blue)}
+.pn.r{color:var(--gold);font-size:24px}
+.pn-sep{font-size:11px;color:var(--ink3);font-weight:700}
+.ph-info{flex:1;min-width:0}
+.ph-title{font-weight:600;font-size:13px;color:var(--ink)}
+.ph-planet{font-size:10px;color:var(--ink3);margin-top:1px}
+.ph-plus{font-size:11px;color:var(--ink2);margin-top:3px;line-height:1.4}
+.ph-minus{font-size:10px;color:var(--ink3);margin-top:2px;line-height:1.3}
+
+/* Pythagoras */
+.py-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.py-card{border:1.5px solid var(--line);border-radius:10px;padding:12px}
+.py-who{font-size:10px;font-weight:700;letter-spacing:.07em;color:var(--ink3);text-transform:uppercase;margin-bottom:8px}
+.py-matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:10px}
+.py-cell{background:var(--line2);border:1.5px solid var(--line);border-radius:6px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:38px}
+.py-cell.empty{background:var(--bg);border-style:dashed}
+.py-val{font-family:'Cormorant Garamond',serif;font-size:12px;font-weight:700;color:var(--ink);line-height:1.1;text-align:center;padding:0 2px}
+.py-cell.empty .py-val{color:var(--line);font-size:11px}
+.py-sub{font-size:7px;color:var(--ink3);line-height:1;text-align:center;padding:0 2px}
+.py-compare{background:var(--line2);border-radius:10px;padding:12px}
+.pct-head{display:grid;grid-template-columns:1fr 36px 36px;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.pct-head span{font-size:9px;font-weight:700;letter-spacing:.07em;color:var(--ink3);text-transform:uppercase}
+.pct-head .hf{color:var(--pink);text-align:center}
+.pct-head .hm{color:var(--blue);text-align:center}
+.pct-row{display:grid;grid-template-columns:1fr 36px 36px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line2)}
+.pct-row:last-child{border-bottom:none}
+.pct-k{font-size:11px;color:var(--ink2);line-height:1.3}
+.pct-d{font-size:9px;color:var(--ink3);margin-top:1px}
+.pct-f{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--pink);text-align:center}
+.pct-m{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--blue);text-align:center}
+
+/* Love scenarios */
+.love-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.love-card{border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.love-head{padding:10px 10px 8px;background:var(--bg);border-bottom:1px solid var(--line2)}
+.love-num{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--pink);line-height:1}
+.love-mon{font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+.love-body{padding:9px 10px}
+.love-title{font-weight:700;font-size:12px;margin-bottom:4px;line-height:1.3;color:var(--ink)}
+.love-desc{font-size:11px;color:var(--ink2);line-height:1.55}
+
+/* Arcana */
+.arc-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.arc-card{border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.arc-head{background:linear-gradient(135deg,#16112a,#2a1545);padding:14px 10px;text-align:center}
+.arc-roman{font-size:11px;font-weight:700;letter-spacing:.15em;color:rgba(255,255,255,.35);margin-bottom:3px}
+.arc-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--pink2);line-height:1}
+.arc-who{font-size:9px;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-top:4px;text-transform:uppercase}
+.arc-body{padding:10px}
+.arc-name{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.arc-lbl{font-size:8px;font-weight:700;letter-spacing:.08em;color:var(--ink3);text-transform:uppercase;margin-bottom:3px}
+.arc-plus{font-size:10px;color:#1a8040;background:#edfff3;padding:5px 7px;border-radius:5px;margin-bottom:4px;line-height:1.5}
+.arc-minus{font-size:10px;color:#b03020;background:#feecec;padding:5px 7px;border-radius:5px;line-height:1.5}
+
+/* Destiny chart */
+.ch-legend{display:flex;gap:14px;font-size:11px;color:var(--ink2);margin-bottom:8px}
+.cl{display:inline-block;width:18px;height:2.5px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.ch-wrap{overflow-x:auto}
+
+/* Match CTA */
+.match-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 24px);margin:14px 12px 0;padding:15px;background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;border:none;border-radius:50px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 22px rgba(233,30,140,.32);transition:all .25s;letter-spacing:.01em}
+.match-cta:active{transform:scale(.97)}
+
+/* ═══════════════════════════════════════
+   SCREEN 2 — MATCHES
+═══════════════════════════════════════ */
+.match-empty{text-align:center;padding:50px 24px}
+.me-icon{font-size:52px;margin-bottom:14px}
+.me-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;margin-bottom:8px}
+.me-txt{font-size:13px;color:var(--ink2);line-height:1.6}
+
+.match-item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line2);cursor:pointer;transition:background .2s}
+.match-item:active{background:var(--pink-soft)}
+.m-avatar{width:46px;height:46px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--pink),var(--pink2));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;position:relative}
+.m-online{position:absolute;bottom:1px;right:1px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid var(--card)}
+.m-info{flex:1;min-width:0}
+.m-name{font-weight:700;font-size:14px}
+.m-meta{font-size:11px;color:var(--ink3);margin-top:1px}
+.m-compat{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--pink);flex-shrink:0}
+.compat-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:14px;font-size:10px;font-weight:700;margin-top:3px}
+.cp-hi{background:#edfff3;color:#1a8040}
+.cp-mid{background:var(--gold-soft);color:var(--gold)}
+.cp-low{background:var(--pink-soft);color:var(--pink)}
+
+/* ═══════════════════════════════════════
+   SCREEN 3 — CHAT
+═══════════════════════════════════════ */
+.chat-hdr{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--card);border-bottom:1px solid var(--line);flex-shrink:0}
+.chat-back{font-size:24px;cursor:pointer;color:var(--pink);flex-shrink:0;width:30px;display:flex;align-items:center;justify-content:center}
+.chat-av{width:36px;height:36px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--pink),var(--pink2));display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff}
+.chat-hi{flex:1;min-width:0}
+.chat-hn{font-weight:700;font-size:14px}
+.chat-hs{font-size:11px;color:var(--green)}
+.chat-cb{background:var(--pink-soft);color:var(--pink);font-size:12px;font-weight:700;padding:4px 10px;border-radius:18px;flex-shrink:0}
+
+.chat-msgs{flex:1;overflow-y:auto;padding:12px 10px 8px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
+.chat-msgs::-webkit-scrollbar{display:none}
+.msg-w{display:flex;flex-direction:column;max-width:78%}
+.msg-w.mine{align-self:flex-end;align-items:flex-end}
+.msg-w.theirs{align-self:flex-start;align-items:flex-start}
+.msg-b{padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.45;word-break:break-word}
+.msg-w.mine .msg-b{background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;border-bottom-right-radius:5px}
+.msg-w.theirs .msg-b{background:var(--card);border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:5px;box-shadow:var(--sh)}
+.msg-t{font-size:10px;color:var(--ink3);margin-top:3px;padding:0 4px}
+.msg-sys{text-align:center;font-size:11px;color:var(--ink3);background:var(--line2);border-radius:12px;padding:6px 14px;align-self:center;line-height:1.4}
+
+.chat-inp-area{display:flex;align-items:flex-end;gap:8px;padding:8px 12px;background:var(--card);border-top:1px solid var(--line);flex-shrink:0;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.chat-inp{flex:1;border:1.5px solid var(--line);border-radius:22px;padding:9px 14px;font-family:inherit;font-size:14px;color:var(--ink);background:var(--bg);outline:none;resize:none;max-height:90px;line-height:1.4;transition:border .2s}
+.chat-inp:focus{border-color:var(--pink)}
+.send-btn{width:38px;height:38px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(233,30,140,.3);transition:all .2s}
+.send-btn:active{transform:scale(.88)}
+
+/* ═══════════════════════════════════════
+   SCREEN 4 — PROFILE
+═══════════════════════════════════════ */
+.prof-hero{background:linear-gradient(155deg,#16112a,#2a1545);padding:28px 18px 22px;text-align:center;flex-shrink:0}
+.prof-av{width:76px;height:76px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,var(--pink),var(--pink2));display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:#fff;border:3px solid rgba(255,255,255,.12)}
+.prof-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:#fff}
+.prof-meta{font-size:12px;color:rgba(255,255,255,.45);margin-top:3px}
+.prof-stats{display:flex;justify-content:center;gap:28px;margin-top:16px}
+.ps{text-align:center}
+.ps-num{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--pink2)}
+.ps-lbl{font-size:9px;color:rgba(255,255,255,.4);letter-spacing:.07em;text-transform:uppercase}
+
+.sett-row{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid var(--line2);cursor:pointer;transition:background .2s}
+.sett-row:active{background:var(--pink-soft)}
+.sett-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.sett-info{flex:1}
+.sett-t{font-weight:600;font-size:14px}
+.sett-d{font-size:11px;color:var(--ink3);margin-top:1px}
+.sett-arr{color:var(--ink3);font-size:16px}
+
+/* ═══════════════════════════════════════
+   UTILS
+═══════════════════════════════════════ */
+.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;padding:9px 18px;border-radius:22px;font-size:12px;font-weight:600;z-index:999;opacity:0;transition:all .28s;pointer-events:none;white-space:nowrap;max-width:85vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.loader{text-align:center;padding:40px;color:var(--ink3);font-size:13px}
+.loader::before{content:'';display:block;width:26px;height:26px;border:2.5px solid var(--line);border-top-color:var(--pink);border-radius:50%;margin:0 auto 12px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sec-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase;padding:14px 14px 6px}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════════════════════════════
+     SCREEN 1 — HISOBLASH
+═══════════════════════════════════════════ -->
+<div class="screen active" id="s0">
+  <div class="hero">
+    <div class="hero-sparkles"></div>
+    <div class="hero-title">Siz <em>mos kelasizmi?</em></div>
+    <div class="hero-sub">CHAKRALAR • ZODIAK • NUMEROLOGIYA • PIFAGOR</div>
+  </div>
+
+  <div class="scroll">
+    <!-- Lang -->
+    <div class="lang-row">
+      <button class="lbtn active" id="lb-uz" onclick="setLang('uz')">🇺🇿 O'zbek</button>
+      <button class="lbtn" id="lb-ru" onclick="setLang('ru')">🇷🇺 Русский</button>
+    </div>
+
+    <!-- Calc card -->
+    <div class="card">
+      <div class="card-title" id="ct">Sana kiriting</div>
+      <div class="card-sub" id="cs">TUG'ILGAN KUNLAR</div>
+      <div class="picker-row">
+        <div class="p-icon f">♀</div>
+        <div class="sels">
+          <select class="sd" id="fd"></select>
+          <select class="sm" id="fm"></select>
+          <select class="sy" id="fy"></select>
+        </div>
+      </div>
+      <div class="picker-row">
+        <div class="p-icon m">♂</div>
+        <div class="sels">
+          <select class="sd" id="md"></select>
+          <select class="sm" id="mm"></select>
+          <select class="sy" id="my"></select>
+        </div>
+      </div>
+      <button class="calc-btn" id="cbtn" onclick="runCalc()">💫 Muvofiqlikni hisoblash</button>
+    </div>
+
+    <!-- Results -->
+    <div id="res-wrap">
+      <!-- 1. Umumiy ball -->
+      <div class="card">
+        <div class="big-score">
+          <div class="big-num" id="r-total">—</div>
+          <div class="big-lbl" id="r-lbl">UMUMIY MUVOFIQLIK</div>
+          <div class="big-desc" id="r-desc"></div>
+        </div>
+      </div>
+
+      <!-- 2. Chakralar -->
+      <div class="card">
+        <div class="card-title" id="r-ch-t">🌀 Chakralar</div>
+        <div class="card-sub" id="r-ch-s">JALB NUQTALARI</div>
+        <div id="ch-bars"></div>
+        <div class="hr-box" id="hr-box"></div>
+      </div>
+
+      <!-- 3. Zodiak -->
+      <div class="card">
+        <div class="card-title" id="r-zod-t">⭐ Zodiak belgilari</div>
+        <div class="card-sub" id="r-zod-s">UNSURLAR UYG'UNLIGI</div>
+        <div id="zod-body"></div>
+      </div>
+
+      <!-- 4. Zamonaviy Numerologiya -->
+      <div class="card">
+        <div class="card-title" id="r-num-t">🔢 Zamonaviy Numerologiya</div>
+        <div class="card-sub" id="r-num-s">4 BOSQICH BASHORATI</div>
+        <div id="num-body"></div>
+      </div>
+
+      <!-- 5. Pifagor -->
+      <div class="card">
+        <div class="card-title" id="r-py-t">🔲 Pifagor kvadrati</div>
+        <div class="card-sub" id="r-py-s">XUSUSIYATLAR TAHLILI</div>
+        <div id="py-body"></div>
+      </div>
+
+      <!-- 6. Muhabbat stsenariylari -->
+      <div class="card">
+        <div class="card-title" id="r-love-t">💕 Muhabbat stsenariyi</div>
+        <div class="card-sub" id="r-love-s">OY BO'YICHA VEDIK NUMEROLOGIYA</div>
+        <div class="love-pair" id="love-body"></div>
+      </div>
+
+      <!-- 7. Arkanlar -->
+      <div class="card">
+        <div class="card-title" id="r-arc-t">🃏 Taro Arkanlari</div>
+        <div class="card-sub" id="r-arc-s">KUN BO'YICHA ARXETIPLAR</div>
+        <div class="arc-pair" id="arc-body"></div>
+      </div>
+
+      <!-- 8. Taqdir grafigi -->
+      <div class="card">
+        <div class="card-title" id="r-dest-t">📈 Taqdir grafigi</div>
+        <div class="card-sub" id="r-dest-s">HAYOT YO'LI</div>
+        <div class="ch-legend" id="dest-leg"></div>
+        <div class="ch-wrap"><svg id="dest-svg" viewBox="0 0 540 140" style="width:100%;display:block"></svg></div>
+      </div>
+
+      <!-- Match CTA -->
+      <button class="match-cta" id="mcta" onclick="saveAndMatch()">💘 Mos keladiganlarni topish</button>
+      <div style="height:14px"></div>
+    </div><!-- /res-wrap -->
+  </div><!-- /scroll -->
+
+  <div class="bot-nav">
+    <div class="ni active" onclick="goTab(0)"><div class="ico">🔮</div><span id="n0">Hisob</span></div>
+    <div class="ni" onclick="goTab(1)" style="position:relative"><div class="ico">💘</div><span id="n1">Matchlar</span><span class="nbadge" id="nbadge" style="display:none">0</span></div>
+    <div class="ni" onclick="goTab(2)"><div class="ico">💬</div><span id="n2">Chatlar</span></div>
+    <div class="ni" onclick="goTab(3)"><div class="ico">👤</div><span id="n3">Profil</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCREEN 2 — MATCHLAR
+═══════════════════════════════════════════ -->
+<div class="screen" id="s1">
+  <div class="top-bar">
+    <div class="brand">Baxtingni <em>Top</em></div>
+    <div class="icon-btn" onclick="loadMatches()" title="Yangilash">🔄</div>
+  </div>
+  <div class="scroll" id="matches-list"><div class="loader"></div></div>
+  <div class="bot-nav">
+    <div class="ni" onclick="goTab(0)"><div class="ico">🔮</div><span>Hisob</span></div>
+    <div class="ni active" onclick="goTab(1)"><div class="ico">💘</div><span>Matchlar</span></div>
+    <div class="ni" onclick="goTab(2)"><div class="ico">💬</div><span>Chatlar</span></div>
+    <div class="ni" onclick="goTab(3)"><div class="ico">👤</div><span>Profil</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCREEN 3 — CHAT
+═══════════════════════════════════════════ -->
+<div class="screen" id="s2">
+  <div class="chat-hdr">
+    <div class="chat-back" onclick="goTab(1)">‹</div>
+    <div class="chat-av" id="c-av">?</div>
+    <div class="chat-hi">
+      <div class="chat-hn" id="c-name">—</div>
+      <div class="chat-hs" id="c-status">● Online</div>
+    </div>
+    <div class="chat-cb" id="c-compat">—%</div>
+  </div>
+  <div class="chat-msgs" id="chat-msgs"></div>
+  <div class="chat-inp-area">
+    <textarea class="chat-inp" id="chat-inp" rows="1" placeholder="Xabar yozing..." onkeydown="onKey(event)" oninput="autoH(this)"></textarea>
+    <button class="send-btn" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCREEN 4 — PROFIL
+═══════════════════════════════════════════ -->
+<div class="screen" id="s3">
+  <div class="prof-hero">
+    <div class="prof-av" id="p-av">?</div>
+    <div class="prof-name" id="p-name">—</div>
+    <div class="prof-meta" id="p-meta">—</div>
+    <div class="prof-stats">
+      <div class="ps"><div class="ps-num" id="p-matches">0</div><div class="ps-lbl">MATCH</div></div>
+      <div class="ps"><div class="ps-num" id="p-chats">0</div><div class="ps-lbl">CHAT</div></div>
+      <div class="ps"><div class="ps-num" id="p-max">—</div><div class="ps-lbl">MAX %</div></div>
+    </div>
+  </div>
+  <div class="scroll">
+    <div style="padding:12px 14px 0">
+      <div class="card-sub" style="margin-bottom:4px" id="dob-lbl">MENING TUG'ILGAN KUNIM</div>
+      <div style="font-size:15px;font-weight:600" id="p-dob">—</div>
+    </div>
+    <div style="height:1px;background:var(--line);margin:12px 0"></div>
+    <div class="sett-row" onclick="editDob()">
+      <div class="sett-icon" style="background:#fff0f5">📅</div>
+      <div class="sett-info"><div class="sett-t" id="s1t">Tug'ilgan kunni o'zgartirish</div><div class="sett-d" id="s1d">Match uchun ishlatiladi</div></div>
+      <div class="sett-arr">›</div>
+    </div>
+    <div class="sett-row" onclick="goTab(0)">
+      <div class="sett-icon" style="background:#edfff3">💘</div>
+      <div class="sett-info"><div class="sett-t" id="s2t">Yangi match izlash</div><div class="sett-d" id="s2d">Muvofiqlikni hisoblang</div></div>
+      <div class="sett-arr">›</div>
+    </div>
+    <div class="sett-row" onclick="shareApp()">
+      <div class="sett-icon" style="background:#fdf3e0">📤</div>
+      <div class="sett-info"><div class="sett-t" id="s3t">Do'stga ulashish</div><div class="sett-d" id="s3d">Telegram orqali taklif qiling</div></div>
+      <div class="sett-arr">›</div>
+    </div>
+  </div>
+  <div class="bot-nav">
+    <div class="ni" onclick="goTab(0)"><div class="ico">🔮</div><span>Hisob</span></div>
+    <div class="ni" onclick="goTab(1)"><div class="ico">💘</div><span>Matchlar</span></div>
+    <div class="ni" onclick="goTab(2)"><div class="ico">💬</div><span>Chatlar</span></div>
+    <div class="ni active" onclick="goTab(3)"><div class="ico">👤</div><span>Profil</span></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  TELEGRAM INIT
+// ═══════════════════════════════════════════════════════════
+const tg = window.Telegram?.WebApp;
+if(tg){ tg.ready(); tg.expand(); tg.setHeaderColor('#16112a'); tg.setBackgroundColor('#f8f6fc'); }
+const TG_USER = tg?.initDataUnsafe?.user || { id:'demo_'+Math.random().toString(36).substr(2,6), first_name:'Demo', last_name:'', username:'demo' };
+const MY_ID   = String(TG_USER.id);
+const MY_NAME = TG_USER.first_name + (TG_USER.last_name ? ' '+TG_USER.last_name : '');
+
+// ═══════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════
+let lang = 'uz';
+let currentTab = 0;
+let chatUserId = null, chatUserData = null, msgUnsub = null;
+let myBd = null;         // {d,m,y}
+let lastResult = null;   // {fD,fM,fY,mD,mM,mY}
+
+// ═══════════════════════════════════════════════════════════
+//  TRANSLATIONS
+// ═══════════════════════════════════════════════════════════
+const TR = {
+  uz:{
+    months:['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'],
+    ct:'Sana kiriting', cs:"TUG'ILGAN KUNLAR", cbtn:'💫 Muvofiqlikni hisoblash',
+    rLbl:'UMUMIY MUVOFIQLIK',
+    rChT:'🌀 Chakralar', rChS:'JALB NUQTALARI',
+    rZodT:'⭐ Zodiak belgilari', rZodS:"UNSURLAR UYG'UNLIGI",
+    rNumT:'🔢 Zamonaviy Numerologiya', rNumS:'4 BOSQICH BASHORATI',
+    rPyT:'🔲 Pifagor kvadrati', rPyS:'XUSUSIYATLAR TAHLILI',
+    rLoveT:'💕 Muhabbat stsenariyi', rLoveS:"OY BO'YICHA VEDIK NUMEROLOGIYA",
+    rArcT:'🃏 Taro Arkanlari', rArcS:"KUN BO'YICHA ARXETIPLAR",
+    rDestT:'📈 Taqdir grafigi', rDestS:"HAYOT YO'LI",
+    mcta:'💘 Mos keladiganlarni topish',
+    n0:'Hisob',n1:'Matchlar',n2:'Chatlar',n3:'Profil',
+    highRel:'YUQORI MUNOSABATLAR', femLvl:'Ayol darajalari', malLvl:'Erkak darajalari',
+    chNames:['Jismoniy','Hissiy','Intellektual','Yurak','Ijodiy','Intuitiv','Oliy'],
+    chSans:['#1 Muladxara — jismoniy jalb, istaklar mosligʻi','#2 Svadxistana — his-tuyg\'ular, zavq, quvonch, qayg\'u','#3 Manipura — tafakkur, mantiqiy muloqot, tushunish','#4 Anaxata — qabul, sadoqat, beg\'araz yaxshilik','#5 Vishudxa — ilhom, g\'oyalar generatsiyasi, o\'z-o\'zini ifodalash','#6 Ajna — oldindan his qilish, bir xil fikrlar, ong','#7 Saxasrara — umumiy ruhiy yo\'l, abadiy qadriyatlar'],
+    tagLow:'Past', tagMid:'Kesishadi', tagOk:'Mos keladi',
+    el:{fire:"O't",earth:'Yer',air:'Havo',water:'Suv'},
+    elComp:{same:"Bir unsur — to'liq uyg'unlik",friend:"Do'stona unsurlar — yaxshi",cross:'Neytral unsurlar — murakkab',hostile:'Boshqa unsurlar — qiyin'},
+    elPct:{same:95,friend:82,cross:52,hostile:36},
+    zodNames:["Qo'y","Buqa","Egizaklar","Qisqichbaqa","Sher","Boshoq","Tarozi","Chayon","O'q otarchi","Echki","Suv quyuvchi","Baliq"],
+    pairType:["«Egizak — bir xarakter ikkovida»","«Qo'shnilar — do'st va raqib»","«To'ldiruvchilar — sifatlar kompensatsiyasi»","«Kvadrat — tarang qiyinchilik va o'sish»","«Bola va ota-ona — shogird va ustoz»","«Trin — yumshoq va barqaror uyg'unlik»","«Oppozitsiya — ikki qutb»"],
+    phases:['Umumiy Ong','Umumiy Missiya','Umumiy Amalga oshirish','Umumiy Natija'],
+    planets:{1:'Quyosh',2:'Oy',3:'Yupiter',4:'Raxu',5:'Merkuriy',6:'Venera',7:'Ketu',8:'Saturn',9:'Mons'},
+    numPlus:{
+      1:"Liderlik, tashabbus, mustaqillik, qat'iylik, jasorat, ambitsiya",
+      2:"Hamkorlik, do'stlik, ishonch, xushmuomalalik, uyg'unlik, sezgirlik",
+      3:"Tahlil, bilim, hisob, hushyor nazar, ishonchlilik, g'amxo'rlik",
+      4:"G'oyalar generatsiyasi, maqsad qo'yish, mistika, ijodkorlik",
+      5:"Kommunikatsiya, kengayish, moslashuvchanlik, diplomatiya, eruditsiya",
+      6:"Hayotdan bahramandlik, ijodkorlik, muhabbat, donolik, uyg'unlik",
+      7:"Intuitsiya, ma'naviyat, chuqur tahlil, yolg'izlik, mistika",
+      8:"Tizimlilik, mehnat, nazorat, barqarorlik, natija",
+      9:"Keng ko'lamli fikrlash, katta maqsadlar, yaxshilik, altruizm"
+    },
+    numMinus:{
+      1:"Xudbinlik, diktatorlik, boshqalarni eshitmaslik",
+      2:"Shubhalar, qaramlik, rad eta olmaslik, azob",
+      3:"Hiyla, dogmatizm, hammaga maslahat, ludo-maniya",
+      4:"Beqarorlik, yo'q qilish uchun yo'q qilish, reallikdan uzoqlashuv",
+      5:"Yuzakilik, beqarorlik, tarqoqlik, bezovtalik",
+      6:"Illatlar, qaramlik, me'yorsiz hashamat",
+      7:"Yopiqlik, mistik qo'rquvlar, inqirozlar, odamlardan uzoqlashuv",
+      8:"Xaos nazorat yo'qolganda, qattiqlik, materializm",
+      9:"Ziddiyatlilik, o'zini qurbon qilish, haqiqatga ziyon"
+    },
+    consciousness:'Shaxsiy ong', mission:'Shaxsiy missiya', destiny:'Taqdir yo\'li', total:'Natija',
+    pairCons:"Juftlik ong raqami", pairMis:"Juftlik missiya", pairDest:"Juftlik taqdir", pairTot:"Juftlik natija",
+    pythaTraits:[
+      {k:'Xarakter / Iroda',d:"Xarakter turi: «muloyim»dan «diktator»gacha",cells:[1]},
+      {k:'Sog\'liq / Go\'zallik',d:'Jismoniy energiya, tashqi jozibadorlik',cells:[4]},
+      {k:'Omad / Taqdir',d:'Intuitsiya, oliy kuchlar bilan aloqa',cells:[7]},
+      {k:'Energiya / Xarizma',d:'Hayotiy kuch, jozibadorlik',cells:[2]},
+      {k:'Mantiq / Idrok',d:'Analitik tafakkur qobiliyati',cells:[5]},
+      {k:'Burch / Tartib',d:'Mas\'uliyat, barqarorlik, tizimlilik',cells:[8]},
+      {k:'Bilim / Kashfiyotlar',d:'O\'rganish va bilim ulashishga intilish',cells:[3]},
+      {k:'Mahorat / San\'at',d:'Go\'zallik yaratish qobiliyati',cells:[6]},
+      {k:'Intellekt / Xotira',d:'Aql chuqurligi, uzoq muddatli xotira',cells:[9]},
+    ],
+    derived:[
+      {k:"O'z-o'zini baholash",d:"Shaxs o'zini qanday qabul qiladi",col:[1,2,3]},
+      {k:"Pul qiymati",d:"Moliya va moddiy boylikning roli",col:[4,5,6]},
+      {k:"Iste'dod salohiyati",d:"Qobiliyatlarni ochish salohiyati",col:[7,8,9]},
+      {k:"Maqsadlilik",d:"To'siqlarga qaramay maqsadlarga intilish",row:[1,4,7]},
+      {k:"Oilaviylik",d:"Oila qurishga intilish, oilaviy qadriyatlar",row:[2,5,8]},
+      {k:"Barqarorlik",d:"Odatlarning kuchi, xarakter barqarorligi",row:[3,6,9]},
+      {k:"Ma'naviy salohiyat",d:"Oliy qadriyatlar va axloqning ustuvorligi",diag:[1,5,9]},
+      {k:"Temperament",d:"Jismoniy yaqinlik istagi va chastotasi",diag:[3,5,7]},
+    ],
+    loveTitles:["Orzular va ilhom","Barqarorlik va ishonch","Muloqot va intellekt","Himoya va g'amxo'rlik","Ehtiroslilik va dinamika","Mehr va mas'uliyat","Romantika va estetika","Transformatsiya va chuqurlik","Erkinlik va sarguzasht","Ambitsiya va amaliyot","Intellekt va jamiyat","Intuitsiya va ruhiyat"],
+    loveDescs:["Birga orzular qurasizlar. Biri ilhom beradi, ikkinchisi g'oyalarni amalga oshiradi.","Bir-biringizga mustahkam tayanasizlar. Ishonch va doimiylik muhim.","So'zlar, g'oyalar va muloqot orqali yaqinlashasizlar.","Biri himoya qiladi, ikkinchisi g'amxo'rlikni qabul qiladi. Chuqur hissiy aloqa.","Munosabatlaringiz energiya va o'zgarishlarga to'la. Qizg'in muhabbat.","Oilaga yo'naltirilgan ittifoq. Biri mas'uliyat, ikkinchisi qulay muhit.","Go'zallik, uyg'unlik va romantikaga intilish birlashtiradi.","Aloqangiz ikkalingizni ham o'zgartiradi. Chuqur transformatsiyalar.","Erkinlik va yangi ufqlarga intilish. Birgalikdagi kashfiyotlar.","Maqsadlar va yutuqlarga birga intilyasizlar. Amaliy muhabbat.","Aloqangiz g'oyalar va ma'nolar darajasida. Hamfikrni qidiryasizlar.","Muhabbatingiz intuitiv va ruhiy. So'zsiz tushunasizlar."],
+    arcWhoF:'SIZ ♀', arcWhoM:'SHERIK ♂',
+    arcPlus:'Ijobiy tomonlari', arcMinus:'Salbiy tomonlari',
+    destLeg:['♀ Ayol','♂ Erkak'],
+    descHigh:"Ajoyib muvofiqlik! Sizlar juda mos kelyasizlar 💕",
+    descMid:"Yaxshi muvofiqlik. Birga o'sish imkoniyati bor ✨",
+    descLow:"Tarang yo'l, lekin ehtiros kuchli 🔥",
+    noMatch:"Hali matchlar yo'q","noMatchD":"Muvofiqlikni hisoblang va profilingizni saqlang!",
+    saved:"✓ Profil saqlandi. Matchlar qidirilmoqda...",
+    sysMsg:"💫 Yangi match! Muvofiqlik: ",
+    online:"● Online", dobLbl:"MENING TUG'ILGAN KUNIM",
+    s1t:"Tug'ilgan kunni o'zgartirish",s1d:"Match uchun ishlatiladi",
+    s2t:"Yangi match izlash",s2d:"Muvofiqlikni hisoblang",
+    s3t:"Do'stga ulashish",s3d:"Telegram orqali taklif qiling",
+  },
+  ru:{
+    months:['Января','Февраля','Марта','Апреля','Мая','Июня','Июля','Августа','Сентября','Октября','Ноября','Декабря'],
+    ct:'Введите даты', cs:'ДАТЫ РОЖДЕНИЯ', cbtn:'💫 Рассчитать совместимость',
+    rLbl:'ОБЩАЯ СОВМЕСТИМОСТЬ',
+    rChT:'🌀 Чакры', rChS:'ТОЧКИ ПРИТЯЖЕНИЯ',
+    rZodT:'⭐ Знаки Зодиака', rZodS:'ГАРМОНИЯ СТИХИЙ',
+    rNumT:'🔢 Современная Нумерология', rNumS:'ПРОГНОЗ 4 ЭТАПОВ',
+    rPyT:'🔲 Квадрат Пифагора', rPyS:'АНАЛИЗ ХАРАКТЕРИСТИК',
+    rLoveT:'💕 Сценарии любви', rLoveS:'ВЕДИЧЕСКАЯ НУМЕРОЛОГИЯ',
+    rArcT:'🃏 Арканы Таро', rArcS:'АРХЕТИПЫ ПО ДНЯМ РОЖДЕНИЯ',
+    rDestT:'📈 График Судьбы', rDestS:'ЖИЗНЕННЫЙ ПУТЬ',
+    mcta:'💘 Найти подходящих',
+    n0:'Расчёт',n1:'Матчи',n2:'Чаты',n3:'Профиль',
+    highRel:'ВЫСОКИЕ ОТНОШЕНИЯ', femLvl:'Женские уровни', malLvl:'Мужские уровни',
+    chNames:['Физическая','Эмоциональная','Интеллектуальная','Сердечная','Творческая','Интуитивная','Высшая'],
+    chSans:['#1 Муладхара — физическое влечение, совпадение желаний','#2 Свадхистана — эмоции, удовольствия, радость, грусть','#3 Манипура — мышление, логический диалог, понимание','#4 Анахата — принятие, преданность, бескорыстное добро','#5 Вишудха — вдохновение, генерация идей, самовыражение','#6 Аджна — предугадывание, одинаковые мысли, сознание','#7 Сахасрара — общий духовный путь, разделение вечных ценностей'],
+    tagLow:'Низкая', tagMid:'Пересекаются', tagOk:'Совместимы',
+    el:{fire:'Огонь',earth:'Земля',air:'Воздух',water:'Вода'},
+    elComp:{same:'Одна стихия — полная гармония',friend:'Дружественные стихии — хорошо',cross:'Нейтральные стихии — требует работы',hostile:'Разные стихии — сложно'},
+    elPct:{same:95,friend:82,cross:52,hostile:36},
+    zodNames:['Овен','Телец','Близнецы','Рак','Лев','Дева','Весы','Скорпион','Стрелец','Козерог','Водолей','Рыбы'],
+    pairType:["«Близнецы — один характер на двоих»","«Соседи — лучший друг и враг»","«Дополнение — компенсация качеств»","«Квадрат — напряжение и рост»","«Ребёнок и родитель — ученик и учитель»","«Трин — мягкая и устойчивая гармония»","«Оппозиция — два полюса»"],
+    phases:['Общее Сознание','Общая Миссия','Общая Реализация','Общий Итог'],
+    planets:{1:'Солнце',2:'Луна',3:'Юпитер',4:'Раху',5:'Меркурий',6:'Венера',7:'Кету',8:'Сатурн',9:'Марс'},
+    numPlus:{
+      1:"Лидерство, инициатива, независимость, решительность, смелость",
+      2:"Партнёрство, дружелюбие, доверие, вежливость, гармония, чуткость",
+      3:"Анализ, знания, расчёт, трезвый взгляд, надёжность, забота",
+      4:"Генерация идей, постановка целей, мистика, творчество",
+      5:"Коммуникации, расширение, адаптивность, дипломатия, эрудиция",
+      6:"Наслаждение жизнью, творчество, любовь, мудрость, гармония",
+      7:"Интуиция, духовность, глубокий анализ, уединение, мистика",
+      8:"Системность, труд, контроль, стабильность, результаты",
+      9:"Масштабное мышление, высокие цели, доброта, альтруизм"
+    },
+    numMinus:{
+      1:"Эгоизм, диктаторство, нежелание слышать других",
+      2:"Сомнения, зависимость, неумение отказать, страдания",
+      3:"Хитрость, догматизм, советы всем вокруг, лудомания",
+      4:"Нестабильность, разрушение ради разрушения, уход от реальности",
+      5:"Поверхностность, непостоянство, разбросанность",
+      6:"Пороки, зависимости, роскошь без меры",
+      7:"Замкнутость, мистические страхи, кризисы",
+      8:"Хаос при потере контроля, жёсткость, материализм",
+      9:"Конфликтность, идеализм в ущерб реальности"
+    },
+    consciousness:'Личное сознание', mission:'Личная миссия', destiny:'Личная судьба', total:'Личный итог',
+    pairCons:'Сознание пары', pairMis:'Миссия пары', pairDest:'Судьба пары', pairTot:'Итог пары',
+    pythaTraits:[
+      {k:'Характер / Воля',d:"Тип характера: от «мягкого» до «диктатора»",cells:[1]},
+      {k:'Здоровье / Красота',d:'Физическая энергия, привлекательность',cells:[4]},
+      {k:'Удача / Судьба',d:'Интуиция, связь с высшими силами',cells:[7]},
+      {k:'Энергия / Харизма',d:'Жизненная сила, притягательность',cells:[2]},
+      {k:'Логика / Восприятие',d:'Аналитическое мышление',cells:[5]},
+      {k:'Долг / Порядок',d:'Ответственность, стабильность',cells:[8]},
+      {k:'Знания / Открытия',d:'Тяга к обучению',cells:[3]},
+      {k:'Мастерство / Искусство',d:'Способность создавать красоту',cells:[6]},
+      {k:'Интеллект / Память',d:'Глубина ума, длительная память',cells:[9]},
+    ],
+    derived:[
+      {k:'Самооценка',d:'Как личность воспринимает себя',col:[1,2,3]},
+      {k:'Ценность денег',d:'Роль финансов в жизни',col:[4,5,6]},
+      {k:'Потенциал таланта',d:'Потенциал раскрытия способностей',col:[7,8,9]},
+      {k:'Целеустремлённость',d:'Насколько идёт к целям невзирая на препятствия',row:[1,4,7]},
+      {k:'Семейность',d:'Желание создать семью',row:[2,5,8]},
+      {k:'Стабильность',d:'Сила привычек, постоянство',row:[3,6,9]},
+      {k:'Духовный потенциал',d:'Приоритет высших ценностей',diag:[1,5,9]},
+      {k:'Темперамент',d:'Желание и частота физической близости',diag:[3,5,7]},
+    ],
+    loveTitles:["Мечты и вдохновение","Стабильность и доверие","Общение и интеллект","Защита и забота","Страсть и динамика","Нежность и ответственность","Романтика и эстетика","Трансформация и глубина","Свобода и приключения","Амбиции и практика","Интеллект и социум","Интуиция и духовность"],
+    loveDescs:["Вместе строите мечты. Один вдохновляет, другой воплощает.","Вы надёжная опора. Важны доверие и постоянство.","Сближаетесь через слова, идеи и диалог.","Один защищает, другой принимает заботу. Глубокая связь.","Отношения полны энергии и перемен. Страстная любовь.","Строите союз, ориентированный на семью.","Вас объединяет тяга к красоте и романтике.","Ваша связь меняет вас обоих. Глубокие трансформации.","Вас тянет к свободе и новым горизонтам.","Вместе движетесь к целям и достижениям.","Ваша связь на уровне идей и смыслов.","Ваша любовь интуитивная и духовная."],
+    arcWhoF:'ВЫ ♀', arcWhoM:'ПАРТНЁР ♂',
+    arcPlus:'В плюсе', arcMinus:'В минусе',
+    destLeg:['♀ Женщина','♂ Мужчина'],
+    descHigh:"Отличная совместимость! Вы очень подходите друг другу 💕",
+    descMid:"Хорошая совместимость. Есть возможность расти вместе ✨",
+    descLow:"Сложный путь, но страсть сильная 🔥",
+    noMatch:'Пока нет матчей', noMatchD:'Рассчитайте совместимость и сохраните профиль!',
+    saved:'✓ Профиль сохранён. Поиск матчей...',
+    sysMsg:'💫 Новый матч! Совместимость: ',
+    online:'● Онлайн', dobLbl:'МОЯ ДАТА РОЖДЕНИЯ',
+    s1t:'Изменить дату рождения',s1d:'Используется для матчинга',
+    s2t:'Найти новые матчи',s2d:'Рассчитайте совместимость',
+    s3t:'Поделиться с другом',s3d:'Пригласить через Telegram',
+  }
+};
+
+// ═══════════════════════════════════════════════════════════
+//  ARCANA DATA
+// ═══════════════════════════════════════════════════════════
+const ARCANA=[null,
+  {r:"I",  nuz:"Sehrgaz",          nru:"Маг",               puz:"Iroda kuchi, maqsadlilik, mahorat, xarizma",              pru:"Сила воли, целеустремлённость, мастерство, харизма",       muz:"Manipulyatsiya, o'zini aldash, maqsad uchun ishlatish",   mru:"Манипуляция, самообман, использование людей"},
+  {r:"II", nuz:"Oliy Kohina",      nru:"Верховная Жрица",   puz:"Intuitsiya, donolik, sir bilim, ichki kuch",              pru:"Интуиция, мудрость, тайное знание, внутренняя сила",      muz:"Yashirinlilik, sovuqlik, ishonchsizlik, passivlik",        mru:"Скрытность, холодность, недоверие, пассивность"},
+  {r:"III",nuz:"Malika",           nru:"Императрица",        puz:"Ko'plik, ijodkorlik, go'zallik, g'amxo'rlik, onalik",    pru:"Изобилие, творчество, красота, забота, материнство",      muz:"Qaramlik, erkalashganlik, isrofgarchilik",                 mru:"Зависимость, избалованность, расточительство"},
+  {r:"IV", nuz:"Imperator",        nru:"Император",          puz:"Liderlik, tartib, himoya, kuch, ishonchlilik",            pru:"Лидерство, структура, защита, власть, надёжность",        muz:"Avtoritarizm, qattiqlik, boshqalarni eshitmaslik",         mru:"Авторитаризм, жёсткость, нежелание слышать"},
+  {r:"V",  nuz:"Oliy Ruhoniy",     nru:"Иерофант",           puz:"An'analar, donolik, murabbiylik, e'tiqod",                pru:"Традиции, мудрость, наставничество, вера",                muz:"Dogmatizm, konservatizm, me'yorlarga majburlash",          mru:"Догматизм, консерватизм, принуждение к нормам"},
+  {r:"VI", nuz:"Sevgiliar",        nru:"Влюблённые",         puz:"Muhabbat, tanlov, uyg'unlik, ittifoq, yurak ochiqligi",  pru:"Любовь, выбор, гармония, союз, открытость сердца",       muz:"Qat'iyatsizlik, yuzaki aloqalar, majburiyatdan qo'rquv",  mru:"Нерешительность, поверхностные связи, страх обязательств"},
+  {r:"VII",nuz:"Arava",            nru:"Колесница",          puz:"Iroda, g'alaba, o'z-o'zini nazorat, muvaffaqiyat",       pru:"Воля, победа, самоконтроль, успех, целеустремлённость",  muz:"Agressivlik, nazorat ishtiyoqi, moslashuvchanlik yo'q",   mru:"Агрессия, жажда контроля, негибкость"},
+  {r:"VIII",nuz:"Kuch",            nru:"Сила",               puz:"Ichki kuch, jasorat, sabr, muloyim kuch",                pru:"Внутренняя сила, храбрость, терпение, мягкая власть",    muz:"O'zini bosish, kuchidan qo'rquv, irodasizlik",            mru:"Подавление себя, страх проявлять силу, слабость воли"},
+  {r:"IX", nuz:"Tark etuvchi",     nru:"Отшельник",          puz:"Donolik, ichki nur, haqiqat izlash, murabbiylik",         pru:"Мудрость, внутренний свет, поиск истины, наставничество",muz:"Yolg'izlik, izolyatsiya, takabburlik, yopiqlik",           mru:"Одиночество, изоляция, недоступность, высокомерие"},
+  {r:"X",  nuz:"Taqdiriy g'ildirak",nru:"Колесо Фортуны",  puz:"Omad, o'zgarishlarni qabul qilish, imkoniyatlar",        pru:"Удача, принятие перемен, возможности, судьбоносные встречи",muz:"Holatlardan qaramlik, beqarorlik",                      mru:"Зависимость от обстоятельств, непостоянство"},
+  {r:"XI", nuz:"Adolat",           nru:"Справедливость",     puz:"Muvozanat, haqiqat, halollik, mas'uliyat, printsip",     pru:"Баланс, истина, честность, ответственность",             muz:"Qattiq hukm, kechira olmaslik, perfektsionizm",           mru:"Жёсткий суд, неумение прощать, перфекционизм"},
+  {r:"XII",nuz:"Osilib turgan odam",nru:"Повешенный",       puz:"Yangi nuqtayi nazar, qabul qilish, ruhiy o'sish",        pru:"Новый взгляд, принятие, ожидание, духовный рост",        muz:"O'tmishda qolib ketish, passivlik, sabotaj",              mru:"Застревание в прошлом, пассивность, саботаж"},
+  {r:"XIII",nuz:"O'lim",           nru:"Смерть",             puz:"Transformatsiya, yangilanish, eskidan ozodlik",           pru:"Трансформация, завершение, обновление, высвобождение",   muz:"O'zgarishlardan qo'rquv, o'tmishga yopishib olish",       mru:"Страх перемен, цепляние за прошлое"},
+  {r:"XIV",nuz:"Me'yorlilik",      nru:"Умеренность",        puz:"Uyg'unlik, sabr, muvozanat, shifo, sintez",              pru:"Гармония, терпение, баланс, исцеление, синтез",          muz:"Ortiqcha ehtiyotkorlik, qat'iyatsizlik",                  mru:"Избыточная осторожность, нерешительность"},
+  {r:"XV", nuz:"Iblislar",         nru:"Дьявол",             puz:"Ehtiros, materializm, qorong'ulikni qabul qilish",       pru:"Страсть, материализм, принятие тёмного, сила желания",  muz:"Qaramlik, vahima, halokatli bog'liqliklar",               mru:"Зависимость, одержимость, разрушительные привязанности"},
+  {r:"XVI",nuz:"Minora",           nru:"Башня",              puz:"Keskin tozalanish, yolg'ondan ozodlik, yangi boshlanish",pru:"Резкое очищение, освобождение от лжи, новое начало",     muz:"Xaos, vayronalik, faloqat, kutilmagan tanazzul",          mru:"Хаос, разрушение, катастрофа"},
+  {r:"XVII",nuz:"Yulduz",          nru:"Звезда",             puz:"Umid, ilhom, shifo, kelajakka ishonch, tan olish",       pru:"Надежда, вдохновение, исцеление, вера в будущее",       muz:"Reallikdan uzoqlashuv, passiv kutish",                    mru:"Оторванность от реальности, пассивное ожидание"},
+  {r:"XVIII",nuz:"Oy (Arkan)",     nru:"Луна",               puz:"Intuitsiya, tasavvur, sirlar, chuqur his-tuyg'ular",     pru:"Интуиция, воображение, тайны, глубокие чувства",        muz:"Qo'rquvlar, xayollar, chalkashlik, beqarorlik",           mru:"Страхи, иллюзии, путаница, нестабильность"},
+  {r:"XIX",nuz:"Quyosh (Arkan)",   nru:"Солнце",             puz:"Quvonch, muvaffaqiyat, hayotiylik, aniqlik, optimizm",   pru:"Радость, успех, витальность, ясность, открытость",      muz:"Xudbinlik, yuzakilik, o'z-o'zidan mamnunlik",             mru:"Эгоизм, поверхностность, самодовольство"},
+  {r:"XX", nuz:"Hisob-kitob",      nru:"Суд",                puz:"Qayta tug'ilish, anglash, mas'uliyat, o'ziga chaqiriq", pru:"Возрождение, осознание, ответственность, призыв",        muz:"O'zini ayblash, o'tmishga bog'lanish, mas'uliyatdan qochish",mru:"Самообвинение, зацикленность на прошлом"},
+  {r:"XXI",nuz:"Dunyo",            nru:"Мир",                puz:"Tugallik, yutuq, yaxlitlik, muvaffaqiyat, to'liqlik",   pru:"Завершённость, достижение, целостность, успех",         muz:"Turg'unlik, keyinga bormaslik, inertlik",                  mru:"Застой, нежелание двигаться дальше, инертность"},
+  {r:"0",  nuz:"Ahmoq",            nru:"Дурак",              puz:"Yangi boshlanish, erkinlik, hayotga ishonch, ochiqlik",  pru:"Новое начало, свобода, доверие жизни, открытость",      muz:"Beparvolik, soddalik, mas'uliyatsizlik",                  mru:"Безрассудство, наивность, безответственность"},
+];
+
+// ═══════════════════════════════════════════════════════════
+//  ZODIAC DATA
+// ═══════════════════════════════════════════════════════════
+const ZODIAC_DATA=[
+  {uz:"Qo'y",ru:"Овен",e:"♈",el:"fire",dates:[{m:3,d:21},{m:4,d:19}]},
+  {uz:"Buqa",ru:"Телец",e:"♉",el:"earth",dates:[{m:4,d:20},{m:5,d:20}]},
+  {uz:"Egizaklar",ru:"Близнецы",e:"♊",el:"air",dates:[{m:5,d:21},{m:6,d:20}]},
+  {uz:"Qisqichbaqa",ru:"Рак",e:"♋",el:"water",dates:[{m:6,d:21},{m:7,d:22}]},
+  {uz:"Sher",ru:"Лев",e:"♌",el:"fire",dates:[{m:7,d:23},{m:8,d:22}]},
+  {uz:"Boshoq",ru:"Дева",e:"♍",el:"earth",dates:[{m:8,d:23},{m:9,d:22}]},
+  {uz:"Tarozi",ru:"Весы",e:"♎",el:"air",dates:[{m:9,d:23},{m:10,d:22}]},
+  {uz:"Chayon",ru:"Скорпион",e:"♏",el:"water",dates:[{m:10,d:23},{m:11,d:21}]},
+  {uz:"O'q otarchi",ru:"Стрелец",e:"♐",el:"fire",dates:[{m:11,d:22},{m:12,d:21}]},
+  {uz:"Echki",ru:"Козерог",e:"♑",el:"earth",dates:[{m:12,d:22},{m:1,d:19}]},
+  {uz:"Suv quyuvchi",ru:"Водолей",e:"♒",el:"air",dates:[{m:1,d:20},{m:2,d:18}]},
+  {uz:"Baliq",ru:"Рыбы",e:"♓",el:"water",dates:[{m:2,d:19},{m:3,d:20}]},
+];
+const EL_COMPAT={fire:{fire:'same',earth:'cross',air:'friend',water:'hostile'},earth:{fire:'cross',earth:'same',air:'hostile',water:'friend'},air:{fire:'friend',earth:'hostile',air:'same',water:'cross'},water:{fire:'hostile',earth:'friend',air:'cross',water:'same'}};
+const CH_COLORS=['#e05252','#f0a030','#e8d030','#40b870','#30b0d0','#5050d0','#b040c0'];
+const PY_ORDER=[7,8,9,4,5,6,1,2,3];
+const PY_SUB={7:'omad/taqdir',8:'karma/tartib',9:'intellekt',4:"sog'liq",5:'mantiq',6:'mahorat',1:'xarakter',2:'energiya',3:'bilim'};
+const PY_SUB_RU={7:'удача',8:'карма',9:'интеллект',4:'здоровье',5:'логика',6:'мастерство',1:'характер',2:'энергия',3:'знания'};
+
+// ═══════════════════════════════════════════════════════════
+//  CORE MATH — incontri_clone.html dan 1:1 ko'chirilgan
+// ═══════════════════════════════════════════════════════════
+
+// Tug'ilgan kundan buguniga kunlar soni
+function daysSinceBirth(d,m,y){
+  return Math.floor((new Date()-new Date(y,m-1,d))/(864e5));
+}
+
+// Zodiak belgi
+function getZodiac(d,m){
+  for(let z of ZODIAC_DATA){
+    const[s,e]=z.dates;
+    if(s.m===e.m){if(m===s.m&&d>=s.d&&d<=e.d)return z;}
+    else if(m===s.m&&d>=s.d)return z;
+    else if(m===e.m&&d<=e.d)return z;
+  }
+  return ZODIAC_DATA[11];
+}
+
+// CHAKRA — bioritm fazalari asosida (to'g'ri formula)
+function calcChakra(d1,m1,y1,d2,m2,y2){
+  const periods=[23,28,33,38,43,48,53];
+  const days1=daysSinceBirth(d1,m1,y1),days2=daysSinceBirth(d2,m2,y2);
+  return periods.map(p=>{
+    const ph1=(2*Math.PI*(days1%p))/p;
+    const ph2=(2*Math.PI*(days2%p))/p;
+    let diff=Math.abs(ph1-ph2);
+    if(diff>Math.PI)diff=2*Math.PI-diff;
+    return Math.round(((Math.cos(diff)+1)/2)*100);
+  });
+}
+
+// Raqamlarni qisqartirish (9 gacha)
+function reduceDigits(n){
+  while(n>9)n=String(n).split('').reduce((a,c)=>a+(+c),0);
+  return n;
+}
+
+// Arkan raqami (22 gacha)
+function reduceArcana(n){
+  while(n>22)n=String(n).split('').reduce((a,c)=>a+(+c),0);
+  return n===0?22:n;
+}
+
+// PIFAGOR KVADRATI — to'liq 4 ta ishchi raqam bilan
+function calcPythagoras(d,m,y){
+  const dateStr=String(d).padStart(2,'0')+String(m).padStart(2,'0')+String(y);
+  let A=0; for(const c of dateStr)A+=(+c)||0;
+  const B=String(A).split('').reduce((a,c)=>a+(+c),0);
+  const C=A-2*(+(dateStr[0])||0);
+  const D=String(Math.max(0,C)).split('').reduce((a,c)=>a+(+c),0);
+  const all=dateStr+A+B+(C>0?C:'')+D;
+  const m9={1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0};
+  for(const c of all){const n=+c;if(n>=1&&n<=9)m9[n]++;}
+  return m9;
+}
+
+// Taqdir nuqtalari
+function destinyPoints(d,m,y,count){
+  const base=reduceDigits(d+m+reduceDigits(y));
+  const pts=[];
+  for(let i=0;i<count;i++){
+    const age=i*3;
+    pts.push({age,val:reduceDigits(base+reduceDigits(age+1))});
+  }
+  return pts;
+}
+
+// ZAMONAVIY NUMEROLOGIYA — to'g'ri formula
+function modernNums(d,m,y){
+  const consciousness=reduceDigits(d);
+  const mission=reduceDigits(m);
+  const destinyN=reduceDigits(d+m+reduceDigits(y));
+  const totalN=reduceDigits(consciousness+mission+destinyN);
+  return{consciousness,mission,destinyN,totalN};
+}
+
+// Derived sum (pifagor uchun)
+function colSum(mx,cells){return cells.reduce((a,c)=>a+mx[c],0);}
+function derivedVal(mx,td){
+  if(td.cells)return colSum(mx,td.cells);
+  if(td.col)return colSum(mx,td.col);
+  if(td.row)return colSum(mx,td.row);
+  if(td.diag)return colSum(mx,td.diag);
+  return 0;
+}
+
+// Zodiak juftlik turi (doiradagi masofa)
+function pairTypeIdx(fi,mi){
+  const d=Math.abs(fi-mi),dist=Math.min(d,12-d);
+  return Math.min(dist,6);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  SELECTS
+// ═══════════════════════════════════════════════════════════
+function buildSelects(){
+  const ms=TR[lang].months;
+  ['fd','md'].forEach(id=>{const s=document.getElementById(id);const v=s.value||15;s.innerHTML='';for(let i=1;i<=31;i++){const o=document.createElement('option');o.value=i;o.textContent=i;s.appendChild(o);}s.value=v;});
+  ['fm','mm'].forEach(id=>{const s=document.getElementById(id);const v=s.value||1;s.innerHTML='';ms.forEach((m,i)=>{const o=document.createElement('option');o.value=i+1;o.textContent=m;s.appendChild(o);});s.value=v;});
+  ['fy','my'].forEach(id=>{const s=document.getElementById(id);const v=s.value||1990;s.innerHTML='';for(let y=2008;y>=1940;y--){const o=document.createElement('option');o.value=y;o.textContent=y;s.appendChild(o);}s.value=v;});
+}
+
+// ═══════════════════════════════════════════════════════════
+//  LANG
+// ═══════════════════════════════════════════════════════════
+function setLang(l){
+  lang=l;
+  document.getElementById('lb-uz').classList.toggle('active',l==='uz');
+  document.getElementById('lb-ru').classList.toggle('active',l==='ru');
+  buildSelects();
+  applyLangUI();
+  if(lastResult)renderResults(lastResult);
+}
+
+function applyLangUI(){
+  const t=TR[lang];
+  const ids={ct:t.ct,cs:t.cs,cbtn:t.cbtn,'r-lbl':t.rLbl,'r-ch-t':t.rChT,'r-ch-s':t.rChS,'r-zod-t':t.rZodT,'r-zod-s':t.rZodS,'r-num-t':t.rNumT,'r-num-s':t.rNumS,'r-py-t':t.rPyT,'r-py-s':t.rPyS,'r-love-t':t.rLoveT,'r-love-s':t.rLoveS,'r-arc-t':t.rArcT,'r-arc-s':t.rArcS,'r-dest-t':t.rDestT,'r-dest-s':t.rDestS,mcta:t.mcta,n0:t.n0,n1:t.n1,n2:t.n2,n3:t.n3,'dob-lbl':t.dobLbl,'s1t':t.s1t,'s1d':t.s1d,'s2t':t.s2t,'s2d':t.s2d,'s3t':t.s3t,'s3d':t.s3d};
+  Object.entries(ids).forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.textContent=val;});
+  const ci=document.getElementById('chat-inp');if(ci)ci.placeholder=lang==='uz'?'Xabar yozing...':'Напишите сообщение...';
+}
+
+// ═══════════════════════════════════════════════════════════
+//  RUN CALCULATE
+// ═══════════════════════════════════════════════════════════
+function runCalc(){
+  const fD=+document.getElementById('fd').value,fM=+document.getElementById('fm').value,fY=+document.getElementById('fy').value;
+  const mD=+document.getElementById('md').value,mM=+document.getElementById('mm').value,mY=+document.getElementById('my').value;
+  const btn=document.getElementById('cbtn');
+  btn.textContent='⟳ Hisoblanmoqda...'; btn.style.opacity='.7';
+  setTimeout(()=>{
+    btn.textContent=TR[lang].cbtn; btn.style.opacity='1';
+    lastResult={fD,fM,fY,mD,mM,mY};
+    renderResults(lastResult);
+    document.getElementById('res-wrap').style.display='block';
+    setTimeout(()=>document.getElementById('res-wrap').scrollIntoView({behavior:'smooth',block:'start'}),100);
+  },350);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  RENDER RESULTS
+// ═══════════════════════════════════════════════════════════
+function renderResults({fD,fM,fY,mD,mM,mY}){
+  const t=TR[lang];
+
+  // ── 1. CHAKRALAR ──────────────────────────────────────────
+  const ch=calcChakra(fD,fM,fY,mD,mM,mY);
+  const avg=Math.round(ch.reduce((a,b)=>a+b,0)/ch.length);
+  document.getElementById('r-total').textContent=avg+'%';
+  document.getElementById('r-desc').textContent=avg>=70?t.descHigh:avg>=50?t.descMid:t.descLow;
+
+  let barsH='';
+  ch.forEach((p,i)=>{
+    const tag=p<20?`<span class="tag-low">${t.tagLow}</span>`:p<50?`<span class="tag-low" style="background:#fff8e8;color:#c08000">${t.tagMid}</span>`:'';
+    barsH+=`<div class="ch-row">
+      <div class="ch-top">
+        <div><div class="ch-name">${t.chNames[i]} ${tag}</div><div class="ch-sans">${t.chSans[i]}</div></div>
+        <div class="ch-pct" style="color:${CH_COLORS[i]}">${p}%</div>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" style="width:0%;background:${CH_COLORS[i]}" data-w="${p}"></div></div>
+    </div>`;
+  });
+  document.getElementById('ch-bars').innerHTML=barsH;
+  setTimeout(()=>document.querySelectorAll('.bar-fill').forEach(b=>{b.style.width=b.dataset.w+'%';}),80);
+
+  // Ayol (#2,#4,#6) va Erkak (#1,#3,#5) darajalari — in-contri.ru kabi
+  const fS=ch[1]+ch[3]+ch[5], mS=ch[0]+ch[2]+ch[4];
+  document.getElementById('hr-box').innerHTML=`
+    <div class="hr-title">${t.highRel}</div>
+    <div class="hr-row">
+      <div class="hr-side"><strong>♀ ${t.femLvl}</strong>#2, #4, #6</div>
+      <div class="hr-vals"><span class="hr-f">${fS}%</span><span class="hr-sep">·</span><span class="hr-m">${mS}%</span></div>
+      <div class="hr-side" style="text-align:right"><strong>${t.malLvl} ♂</strong>#1, #3, #5</div>
+    </div>`;
+
+  // ── 2. ZODIAK ─────────────────────────────────────────────
+  const fZ=getZodiac(fD,fM), mZ=getZodiac(mD,mM);
+  const fZN=lang==='uz'?fZ.uz:fZ.ru, mZN=lang==='uz'?mZ.uz:mZ.ru;
+  const fZI=ZODIAC_DATA.indexOf(fZ), mZI=ZODIAC_DATA.indexOf(mZ);
+  const ct=EL_COMPAT[fZ.el][mZ.el];
+  const zpct=t.elPct[ct];
+  const zpctC=zpct>=70?'#1a8040':zpct>=55?'#c08000':'#c03020';
+  const zpctBg=zpct>=70?'#edfff3':zpct>=55?'#fdf3e0':'#feecec';
+  const ptIdx=pairTypeIdx(fZI,mZI);
+  const senior=fZI<mZI?fZN:mZN, junior=fZI<mZI?mZN:fZN;
+  document.getElementById('zod-body').innerHTML=`
+    <div class="zod-pair">
+      <div class="z-card"><div class="z-emo">${fZ.e}</div><div class="z-name">${fZN}</div><div class="z-el">♀ ${t.el[fZ.el]}</div></div>
+      <div style="display:flex;align-items:center;color:var(--line);font-size:20px">⟷</div>
+      <div class="z-card"><div class="z-emo">${mZ.e}</div><div class="z-name">${mZN}</div><div class="z-el">♂ ${t.el[mZ.el]}</div></div>
+    </div>
+    <div class="z-result" style="background:${zpctBg}">
+      <div class="z-pct" style="color:${zpctC}">${zpct}%</div>
+      <div class="z-txt" style="color:${zpctC}">${t.elComp[ct]}</div>
+    </div>
+    <div class="z-type">${t.pairType[ptIdx]}<br><span style="font-size:10px;color:var(--ink3)">${lang==='uz'?'Katta':'Старший'}: <b>${senior}</b> · ${lang==='uz'?'Kichik':'Младший'}: <b>${junior}</b></span></div>`;
+
+  // ── 3. ZAMONAVIY NUMEROLOGIYA ─────────────────────────────
+  // To'g'ri formulalar — incontri_clone.html dan
+  const fN=modernNums(fD,fM,fY);
+  const mN=modernNums(mD,mM,mY);
+  const pairConsciousness=reduceDigits(fN.consciousness+mN.consciousness);
+  const pairMission=reduceDigits(fN.mission+mN.mission);
+  const pairDestiny=reduceDigits(fN.destinyN+mN.destinyN);
+  const pairTotal=reduceDigits(fN.totalN+mN.totalN);
+
+  const phData=[
+    {lbl:t.phases[0], fv:fN.consciousness, mv:mN.consciousness, pv:pairConsciousness, fLbl:t.consciousness, mLbl:t.consciousness, pLbl:t.pairCons},
+    {lbl:t.phases[1], fv:fN.mission,        mv:mN.mission,        pv:pairMission,       fLbl:t.mission,       mLbl:t.mission,        pLbl:t.pairMis},
+    {lbl:t.phases[2], fv:fN.destinyN,       mv:mN.destinyN,       pv:pairDestiny,       fLbl:t.destiny,       mLbl:t.destiny,        pLbl:t.pairDest},
+    {lbl:t.phases[3], fv:fN.totalN,         mv:mN.totalN,         pv:pairTotal,         fLbl:t.total,         mLbl:t.total,          pLbl:t.pairTot},
+  ];
+  const pl=TR[lang].planets, np=TR[lang].numPlus, nm=TR[lang].numMinus;
+  document.getElementById('num-body').innerHTML=phData.map(ph=>`
+    <div class="ph-row">
+      <div class="ph-nums">
+        <span class="pn">${ph.fv}</span><span class="pn-sep">+</span>
+        <span class="pn b">${ph.mv}</span><span class="pn-sep">=</span>
+        <span class="pn r">${ph.pv}</span>
+      </div>
+      <div class="ph-info">
+        <div class="ph-title">${ph.lbl}: ${ph.pLbl} — ${ph.pv}</div>
+        <div class="ph-planet">${pl[ph.pv]||''}</div>
+        <div class="ph-plus">+ ${np[ph.pv]||''}</div>
+        <div class="ph-minus">− ${nm[ph.pv]||''}</div>
+      </div>
+    </div>`).join('');
+
+  // ── 4. PIFAGOR KVADRATI ───────────────────────────────────
+  const fPy=calcPythagoras(fD,fM,fY);
+  const mPy=calcPythagoras(mD,mM,mY);
+  const pySub=lang==='uz'?PY_SUB:PY_SUB_RU;
+
+  function renderPyMatrix(mx,who){
+    return`<div class="py-card">
+      <div class="py-who">${who}</div>
+      <div class="py-matrix">${PY_ORDER.map(n=>{
+        const cnt=mx[n];
+        const disp=cnt===0?n:String(n).repeat(Math.min(cnt,6));
+        return`<div class="py-cell ${cnt===0?'empty':''}">
+          <div class="py-val">${disp}</div>
+          <div class="py-sub">${pySub[n]||''}</div>
+        </div>`;}).join('')}</div>
+    </div>`;
+  }
+
+  const derivedRows=TR[lang].derived.map(td=>`
+    <div class="pct-row">
+      <div><div class="pct-k">${td.k}</div><div class="pct-d">${td.d}</div></div>
+      <div class="pct-f">${derivedVal(fPy,td)}</div>
+      <div class="pct-m">${derivedVal(mPy,td)}</div>
+    </div>`).join('');
+
+  document.getElementById('py-body').innerHTML=`
+    <div class="py-pair">
+      ${renderPyMatrix(fPy,'♀ '+String(fD).padStart(2,'0')+'.'+String(fM).padStart(2,'0')+'.'+fY)}
+      ${renderPyMatrix(mPy,'♂ '+String(mD).padStart(2,'0')+'.'+String(mM).padStart(2,'0')+'.'+mY)}
+    </div>
+    <div class="py-compare">
+      <div class="pct-head"><span>${lang==='uz'?"Ko'rsatkich":'Показатель'}</span><span class="hf">♀</span><span class="hm">♂</span></div>
+      ${derivedRows}
+    </div>`;
+
+  // ── 5. MUHABBAT STSENARIYLARI ─────────────────────────────
+  const lt=t.loveTitles, ld=t.loveDescs;
+  document.getElementById('love-body').innerHTML=`
+    <div class="love-card">
+      <div class="love-head"><div class="love-num">${fM}</div><div class="love-mon">♀ ${t.months[fM-1]}</div></div>
+      <div class="love-body"><div class="love-title">${lt[fM-1]}</div><div class="love-desc">${ld[fM-1]}</div></div>
+    </div>
+    <div class="love-card">
+      <div class="love-head"><div class="love-num">${mM}</div><div class="love-mon">♂ ${t.months[mM-1]}</div></div>
+      <div class="love-body"><div class="love-title">${lt[mM-1]}</div><div class="love-desc">${ld[mM-1]}</div></div>
+    </div>`;
+
+  // ── 6. ARKANLAR ───────────────────────────────────────────
+  // To'g'ri formula: reduceArcana(kun)
+  const fAN=reduceArcana(fD), mAN=reduceArcana(mD);
+  const fA=ARCANA[fAN]||ARCANA[1], mA=ARCANA[mAN]||ARCANA[1];
+  function arcCard(a,num,who){
+    const nm=lang==='uz'?a.nuz:a.nru;
+    const pl=lang==='uz'?a.puz:a.pru;
+    const mn=lang==='uz'?a.muz:a.mru;
+    return`<div class="arc-card">
+      <div class="arc-head">
+        <div class="arc-roman">${a.r}</div>
+        <div class="arc-num">${num}</div>
+        <div class="arc-who">${who}</div>
+      </div>
+      <div class="arc-body">
+        <div class="arc-name">${nm}</div>
+        <div class="arc-lbl">${t.arcPlus}</div>
+        <div class="arc-plus">+ ${pl}</div>
+        <div class="arc-lbl">${t.arcMinus}</div>
+        <div class="arc-minus">− ${mn}</div>
+      </div>
+    </div>`;
+  }
+  document.getElementById('arc-body').innerHTML=arcCard(fA,fAN,t.arcWhoF)+arcCard(mA,mAN,t.arcWhoM);
+
+  // ── 7. TAQDIR GRAFIGI ─────────────────────────────────────
+  // To'g'ri formula: destinyPoints (age=i*3, reduceDigits(base+reduceDigits(age+1)))
+  const fDst=destinyPoints(fD,fM,fY,18);
+  const mDst=destinyPoints(mD,mM,mY,18);
+  const W=540,H=140,PL=26,PR=8,PT=14,PB=28;
+  const cW=W-PL-PR,cH=H-PT-PB,pts=fDst.length;
+  const xOf=i=>PL+Math.round((i/(pts-1))*cW);
+  const yOf=v=>PT+Math.round((1-(v-1)/8)*cH);
+  const fPts=fDst.map((p,i)=>`${xOf(i)},${yOf(p.val)}`).join(' ');
+  const mPts=mDst.map((p,i)=>`${xOf(i)},${yOf(p.val)}`).join(' ');
+  const grids=[1,3,5,7,9].map(v=>`<line x1="${PL}" y1="${yOf(v)}" x2="${W-PR}" y2="${yOf(v)}" stroke="#eae6f5" stroke-width="1"/>
+    <text x="${PL-3}" y="${yOf(v)+4}" font-size="9" fill="#c0b8d8" text-anchor="end">${v}</text>`).join('');
+  const xlabs=fDst.filter((_,i)=>i%3===0).map((p,i)=>`<text x="${xOf(i*3)}" y="${H-6}" font-size="9" fill="#c0b8d8" text-anchor="middle">${p.age}</text>`).join('');
+  const nowF=new Date().getFullYear()-fY, nowM=new Date().getFullYear()-mY;
+  const nowXF=Math.max(PL,Math.min(xOf(Math.round(nowF/3)),W-PR));
+  const nowXM=Math.max(PL,Math.min(xOf(Math.round(nowM/3)),W-PR));
+  document.getElementById('dest-svg').innerHTML=`
+    ${grids}${xlabs}
+    <line x1="${nowXF}" y1="${PT}" x2="${nowXF}" y2="${H-PB}" stroke="#e91e8c" stroke-width="1" stroke-dasharray="3,3" opacity=".45"/>
+    <line x1="${nowXM}" y1="${PT}" x2="${nowXM}" y2="${H-PB}" stroke="#2a6dd9" stroke-width="1" stroke-dasharray="3,3" opacity=".45"/>
+    <polyline points="${fPts}" fill="none" stroke="#e91e8c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="${mPts}" fill="none" stroke="#2a6dd9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,3"/>
+    ${fDst.map((p,i)=>`<circle cx="${xOf(i)}" cy="${yOf(p.val)}" r="${i%3===0?3.5:2}" fill="#e91e8c"/>`).join('')}
+    ${mDst.map((p,i)=>`<circle cx="${xOf(i)}" cy="${yOf(p.val)}" r="${i%3===0?3.5:2}" fill="#2a6dd9"/>`).join('')}`;
+  document.getElementById('dest-leg').innerHTML=t.destLeg.map((l,i)=>`<span><span class="cl" style="background:${i===0?'#e91e8c':'#2a6dd9'}${i===1?';border-top:2px dashed #2a6dd9;height:0;display:inline-block':''
+}"></span>${l}</span>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  FIREBASE SAVE & MATCH
+// ═══════════════════════════════════════════════════════════
+async function saveAndMatch(){
+  if(!lastResult){showToast(lang==='uz'?'Avval hisoblang!':'Сначала рассчитайте!');return;}
+  myBd={d:lastResult.fD,m:lastResult.fM,y:lastResult.fY};
+  localStorage.setItem('bxt_bd',JSON.stringify(myBd));
+
+  if(window._fbReady){
+    await window._set(window._ref(window._db,`users/${MY_ID}`),{
+      id:MY_ID,name:MY_NAME,bd:myBd,lang,updated:Date.now(),active:true
+    }).catch(()=>{});
+  }
+  updateProfileUI();
+  showToast(TR[lang].saved);
+  setTimeout(()=>{goTab(1);setTimeout(loadMatches,600);},800);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  LOAD MATCHES
+// ═══════════════════════════════════════════════════════════
+async function loadMatches(){
+  const ml=document.getElementById('matches-list');
+  const bd=myBd||JSON.parse(localStorage.getItem('bxt_bd')||'null');
+  if(!bd){ml.innerHTML=noMatchHTML();return;}
+  ml.innerHTML='<div class="loader"></div>';
+
+  if(!window._fbReady){ml.innerHTML=noMatchHTML();return;}
+  const snap=await window._get(window._ref(window._db,'users')).catch(()=>null);
+  if(!snap||!snap.exists()){ml.innerHTML=noMatchHTML();return;}
+
+  const users=[];
+  snap.forEach(c=>{const u=c.val();if(u&&u.id!==MY_ID&&u.active&&u.bd)users.push(u);});
+  const matches=users.map(u=>{
+    const ch=calcChakra(bd.d,bd.m,bd.y,u.bd.d,u.bd.m,u.bd.y);
+    const avg=Math.round(ch.reduce((a,b)=>a+b,0)/ch.length);
+    return{...u,compat:avg};
+  }).filter(u=>u.compat>=50).sort((a,b)=>b.compat-a.compat);
+
+  if(!matches.length){ml.innerHTML=noMatchHTML();return;}
+  const badge=document.getElementById('nbadge');
+  badge.style.display='flex';badge.textContent=matches.length;
+
+  ml.innerHTML=`<div class="sec-lbl">${matches.length} ${lang==='uz'?'ta mos kishi topildi':'подходящих найдено'}</div>`+
+    matches.map(u=>{
+      const ini=u.name.charAt(0).toUpperCase();
+      const zn=getZodiac(u.bd.d,u.bd.m);
+      const znN=lang==='uz'?zn.uz:zn.ru;
+      const cl=u.compat>=75?'cp-hi':u.compat>=60?'cp-mid':'cp-low';
+      const clLbl=u.compat>=75?(lang==='uz'?'Ajoyib':'Отлично'):u.compat>=60?(lang==='uz'?'Yaxshi':'Хорошо'):(lang==='uz'?"O'rtacha":'Средне');
+      const ud=encodeURIComponent(JSON.stringify({id:u.id,name:u.name,bd:u.bd}));
+      return`<div class="match-item" onclick="openChat('${u.id}','${ud}',${u.compat})">
+        <div class="m-avatar">${ini}<div class="m-online"></div></div>
+        <div class="m-info">
+          <div class="m-name">${u.name}</div>
+          <div class="m-meta">${zn.e} ${znN} • ${u.bd.d}.${u.bd.m}.${u.bd.y}</div>
+          <div class="compat-pill ${cl}">${clLbl}</div>
+        </div>
+        <div class="m-compat">${u.compat}%</div>
+      </div>`;
+    }).join('');
+}
+
+function noMatchHTML(){
+  const t=TR[lang];
+  return`<div class="match-empty"><div class="me-icon">💫</div><div class="me-title">${t.noMatch}</div><div class="me-txt">${t.noMatchD}</div></div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+//  CHAT
+// ═══════════════════════════════════════════════════════════
+function openChat(userId,userDataEnc,compat){
+  chatUserId=userId;
+  chatUserData=JSON.parse(decodeURIComponent(userDataEnc));
+  const ini=chatUserData.name.charAt(0).toUpperCase();
+  document.getElementById('c-av').textContent=ini;
+  document.getElementById('c-name').textContent=chatUserData.name;
+  document.getElementById('c-status').textContent=TR[lang].online;
+  document.getElementById('c-compat').textContent=compat+'%';
+  goTab(2);
+  loadChatMsgs(compat);
+}
+
+function loadChatMsgs(compat){
+  if(!window._fbReady||!chatUserId)return;
+  if(msgUnsub)msgUnsub();
+  const chatId=[MY_ID,chatUserId].sort().join('_');
+  const msgsRef=window._ref(window._db,`chats/${chatId}/messages`);
+  const el=document.getElementById('chat-msgs');
+  el.innerHTML=`<div class="msg-sys">${TR[lang].sysMsg}${compat}%</div>`;
+  msgUnsub=window._onValue(msgsRef,snap=>{
+    if(!snap.exists())return;
+    const msgs=[];snap.forEach(c=>msgs.push(c.val()));
+    el.innerHTML=`<div class="msg-sys">${TR[lang].sysMsg}${compat}%</div>`;
+    msgs.forEach(m=>{
+      const mine=m.sender===MY_ID;
+      const tm=new Date(m.ts||Date.now());
+      const ts=tm.getHours().toString().padStart(2,'0')+':'+tm.getMinutes().toString().padStart(2,'0');
+      el.innerHTML+=`<div class="msg-w ${mine?'mine':'theirs'}">
+        <div class="msg-b">${esc(m.text)}</div>
+        <div class="msg-t">${ts}</div>
+      </div>`;
+    });
+    el.scrollTop=el.scrollHeight;
+  });
+}
+
+function sendMsg(){
+  const inp=document.getElementById('chat-inp');
+  const text=inp.value.trim();
+  if(!text||!chatUserId||!window._fbReady)return;
+  const chatId=[MY_ID,chatUserId].sort().join('_');
+  const msgRef=window._push(window._ref(window._db,`chats/${chatId}/messages`));
+  window._set(msgRef,{sender:MY_ID,text,ts:Date.now(),senderName:MY_NAME});
+  window._set(window._ref(window._db,`chats/${chatId}/meta`),{
+    lastMsg:text,lastTs:Date.now(),p1:MY_ID,p2:chatUserId,p1name:MY_NAME,p2name:chatUserData?.name||'?'
+  });
+  inp.value='';inp.style.height='auto';
+}
+
+function onKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}}
+function autoH(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,90)+'px';}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');}
+
+// ═══════════════════════════════════════════════════════════
+//  TABS
+// ═══════════════════════════════════════════════════════════
+const SCREENS=['s0','s1','s2','s3'];
+function goTab(i){
+  if(i===2&&!chatUserId){goTab(1);return;}
+  SCREENS.forEach((id,j)=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    el.classList.remove('active');
+    if(j===i)setTimeout(()=>el.classList.add('active'),10);
+  });
+  currentTab=i;
+  if(i===1)loadMatches();
+  if(i===3)updateProfileUI();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  PROFILE
+// ═══════════════════════════════════════════════════════════
+function updateProfileUI(){
+  const bd=myBd||JSON.parse(localStorage.getItem('bxt_bd')||'null');
+  document.getElementById('p-av').textContent=MY_NAME.charAt(0).toUpperCase();
+  document.getElementById('p-name').textContent=MY_NAME;
+  if(bd){
+    const zn=getZodiac(bd.d,bd.m);
+    const znN=lang==='uz'?zn.uz:zn.ru;
+    document.getElementById('p-meta').textContent=zn.e+' '+znN;
+    document.getElementById('p-dob').textContent=`${bd.d} ${TR[lang].months[bd.m-1]} ${bd.y}`;
+  }
+}
+
+function editDob(){showToast(lang==='uz'?"Hisob bo'limidan sanani yangilang":'Обновите дату в разделе Расчёт');}
+function shareApp(){
+  const url=encodeURIComponent('https://YOUR_USERNAME.github.io/baxtingni-top');
+  const txt=encodeURIComponent(lang==='uz'?"Baxtingni Top — tug'ilgan sana bo'yicha muvofiqlik!":"Baxtingni Top — совместимость по дате рождения!");
+  window.open(`https://t.me/share/url?url=${url}&text=${txt}`,'_blank');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════════════════════
+function showToast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('on');
+  setTimeout(()=>el.classList.remove('on'),2800);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════════
+(function init(){
+  buildSelects();
+  applyLangUI();
+  const saved=localStorage.getItem('bxt_bd');
+  if(saved)myBd=JSON.parse(saved);
+  updateProfileUI();
+  // Demo sanalar: 11 avg 1999 va 21 mart 1995
+  document.getElementById('fd').value=11;
+  document.getElementById('fm').value=8;
+  document.getElementById('fy').value=1999;
+  document.getElementById('md').value=21;
+  document.getElementById('mm').value=3;
+  document.getElementById('my').value=1995;
+})();
+</script>
+</body>
+</html>
